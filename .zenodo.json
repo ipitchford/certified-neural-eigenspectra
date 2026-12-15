@@ -1,0 +1,130 @@
+{
+ "title": "How many signal dimensions can two repeats certify? Confidence bands for neural eigenspectra, and why a fitted slope need not reveal latent dimension",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> How many signal dimensions can two repeats certify? Confidence bands for neural eigenspectra, and why a fitted slope need not reveal latent dimension.</p><p><strong>Context.</strong> In the public recordings studied here, mice saw thousands of images, each shown twice, while about 10,000 brain cells were recorded at once. Part of the response comes back when an image is shown again, and the rest is noise. A signal dimension is one independent pattern of activity across the cells that is reproducible; the eigenspectrum lists how much the response varies along each such pattern, from strongest to weakest. This paper asks how many patterns two showings can establish beyond the noise, and what the slope of the list says about the complexity of the underlying code.</p><p><strong>Results.</strong> (1) Theorems 1 and 2: lower and upper bounds on every signal eigenvalue at once, from two repeats. Some images choose promising directions and the others test them, so the unknown noise covariance cancels. The proof assumes Gaussian noise that is independent across presentations and has one covariance matrix. (2) Seven public recordings of mouse visual cortex (six mice, 9,039 to 14,062 neurons, 2,366 to 2,800 images): 42 to 65 dimensions certified per recording at a nominal 95% level. The recordings depart from the noise assumption, and a cautious empirical correction, which has no proof, gives 29 to 63. A certified count is a lower bound, not the dimension of the code. (3) The same noise assumption with one error radius for all directions (Theorem 3) certifies at most two dimensions in any of the seven recordings. (4) The bands are wide and leave the exponent of a power-law spectrum largely open: over all certified ranks the largest exponent that fits inside the band is between 1.15 and 1.70, and the smallest is at most 0.05. (5) Theorem 4: for a solvable model of rectified neurons reading a d-dimensional state, the limiting power law conjectured by Schmutz et al. is proved, with its constant, for every rectification power and bias. (6) In that model, not in the recordings, the slope over the ranks usually fitted (11 to 500) can be far from its limit: for a 16-dimensional state it is 1.8 to 2.5 instead of 1.2, and would be read as three to five dimensions.</p><p><strong>Related work.</strong> The recordings and the question come from Stringer et al. (2019), who released the data. Pospisil and Pillow (2025) estimate the spectrum with a parametric shape and bootstrap intervals, Kay et al. (2025) model signal and noise jointly, and Schmutz et al. (2025) introduced the solvable model. The bands answer a narrower question, what is certain without assuming a shape, and do not replace those methods. The published single exponents and broken power laws for the same recordings lie inside the bands. The largest-root inference used here is classical. No priority claim is made.</p><p><strong>Scope.</strong> The 95% level is exact only for Gaussian noise with one covariance, and is therefore nominal for the recordings. In a check that mismatched the two repeats, one recording (MP033) gave 14 false alarms in 200, where about 5 would match the nominal rate; the other six gave 0 to 3. The target is the reproducible response to the images shown, after preprocessing, and would include any effect that recurs with the order of presentation. Seven recordings from six mice support no statement about mice in general. The solvable model is not proposed as a description of responses to natural images.</p><p><strong>Assurance.</strong> AI-assisted; internally checked; not peer reviewed; not formalised in a proof assistant. At release the frozen package was replayed once from a fresh extraction: the eight programs that need no recordings regenerated every result file, table and figure they write, byte for byte, and altered copies were rejected. That replay did not reprocess the recordings. In a separate internal rerun, three of the seven recordings were reprocessed from the public files and gave identical result files.</p><p><strong>Author and licences.</strong> Author: Anonymous. Text, figures and result files: CC0-1.0. Original code: MIT. The recordings are public under CC BY-NC 4.0 (doi:10.25378/janelia.6845348.v4) and are not redistributed; only numerical summaries computed from them are included.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-15",
+ "keywords": [
+  "neural population coding",
+  "eigenspectrum",
+  "dimensionality",
+  "confidence bounds",
+  "repeated stimuli",
+  "largest root",
+  "calcium imaging",
+  "power law",
+  "kernel spectra"
+ ],
+ "notes": "Text, figures and result files CC0-1.0; original code MIT (see LICENSE.md and LICENSE-CODE.txt). The recordings are third-party data under CC BY-NC 4.0 and are not included.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/certified-neural-eigenspectra/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/certified-neural-eigenspectra/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1016/j.neuroimage.2018.06.015",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.48550/arXiv.1412.8690",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.48550/arXiv.2009.14397",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.48550/arXiv.2509.26560",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/S1874-5849(01)80010-3",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/18-AOS1767",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.48550/arXiv.1806.09529",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.48550/arXiv.2610.31663",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/08-AOS605",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1371/journal.pcbi.1012092",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1073/pnas.2506535122",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/aoms/1177728912",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.52202/085713-3949",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1038/s41586-019-1346-5",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.25378/janelia.6845348.v4",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1561/2200000048",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/9781108231596",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/aos/1176344784",
+   "relation": "references",
+   "scheme": "doi"
+  }
+ ],
+ "doi": "10.5281/zenodo.25244384"
+}

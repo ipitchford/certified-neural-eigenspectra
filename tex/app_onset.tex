@@ -1,0 +1,20 @@
+\section{The staircase and its exact onset}\label{app:onset}
+\emph{Goal of this appendix: derive the steps of the zero-bias ReLU spectrum and prove \cref{prop:onset} for all ranks with integer arithmetic.}
+
+For $p=1$, $c=0$, formula \eqref{eq:osc} at $\theta=\pi/2$ is a beta integral. It gives $\mu_1=1/(4d)$, $\mu_\ell=0$ for odd $\ell\ge3$, and for even $\ell\ge2$
+\begin{equation}\label{eq:blocks}
+\mu_\ell=\frac{d\,\Gamma(d/2)^2}{16\pi^2}\left\{\frac{\Gamma((\ell-1)/2)}{\Gamma((\ell+d+1)/2)}\right\}^2,\qquad \frac{\mu_{\ell+2}}{\mu_\ell}=\Big(\frac{\ell-1}{\ell+d+1}\Big)^2<1 .
+\end{equation}
+These coefficients are known \cite{bach2017}. With $m_d=\E(Z_1)_+=\Gamma(d/2)/(2\sqrt\pi\,\Gamma((d+1)/2))\le1/(2\sqrt d)$ one has $\mu_2=d\,m_d^2/(d+1)^2<\mu_1$, so the ordered spectrum is a staircase: $d$ copies of $\mu_1$, then $h_2$ copies of $\mu_2$, then $h_4$ copies of $\mu_4$, and so on. Since $\sum_{i\le K}h_{2i}=\binom{2K+d-1}{d-1}$, degree $\ell$ ends at rank $B_\ell=d-1+\binom{\ell+d-1}{d-1}$.
+
+\begin{proof}[Proof of \cref{prop:onset}]
+Let $d=16$ and $P(\ell)=\prod_{i=0}^8(\ell-1+2i)$. Then $\mu_\ell=2\mathcal A/P(\ell)^2$, the limiting constant is $\mathcal C=2\mathcal A/(15!)^{6/5}$, and $R_j=t_j/(\mathcal Cj^{-6/5})$ satisfies $R_j^5=(15!\,j)^6/P(\ell)^{10}$ on the step of degree $\ell$. Within a step $R_j$ increases with $j$, so only the first and last rank of each step matter. These are polynomials in $\ell$:
+\[
+15!\,(B_{\ell-2}+1)=\prod_{i=-1}^{13}(\ell+i)+16\cdot15!,\qquad 15!\,B_\ell=\prod_{i=1}^{15}(\ell+i)+15\cdot15!.
+\]
+Substitute $\ell=186+x$. Both
+\[
+11^5P(\ell)^{10}-10^5(15!\,B_\ell)^6\quad\text{and}\quad10^5(15!\,(B_{\ell-2}+1))^6-9^5P(\ell)^{10}
+\]
+are polynomials of degree 90 in $x$, and exact integer expansion shows that all 91 coefficients of each are positive (\texttt{code/onset.py}). Hence $0.9\le R_j\le1.1$ on every step of degree $\ell\ge186$. At $j=B_{184}$ the integers satisfy $10^5(15!\,j)^6>11^5P(184)^{10}$, so $R_j>1.1$ there. The onset is therefore $B_{184}+1=16+\binom{199}{15}$.
+\end{proof}

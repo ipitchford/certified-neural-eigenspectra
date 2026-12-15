@@ -1,0 +1,44 @@
+{
+ "MP027_2016-12-14": {
+  "ranks": 50,
+  "cvpca_power_law_from_rank_11": true,
+  "cvpca_power_law_from_rank_1": true,
+  "broken_power_law_from_rank_1": true
+ },
+ "MP030_2017-05-29": {
+  "ranks": 42,
+  "cvpca_power_law_from_rank_11": true,
+  "cvpca_power_law_from_rank_1": true,
+  "broken_power_law_from_rank_1": true
+ },
+ "MP031_2017-06-28": {
+  "ranks": 48,
+  "cvpca_power_law_from_rank_11": true,
+  "cvpca_power_law_from_rank_1": true,
+  "broken_power_law_from_rank_1": true
+ },
+ "MP032_2017-08-07": {
+  "ranks": 42,
+  "cvpca_power_law_from_rank_11": true,
+  "cvpca_power_law_from_rank_1": true,
+  "broken_power_law_from_rank_1": true
+ },
+ "MP032_2017-09-14": {
+  "ranks": 52,
+  "cvpca_power_law_from_rank_11": true,
+  "cvpca_power_law_from_rank_1": true,
+  "broken_power_law_from_rank_1": true
+ },
+ "MP033_2017-08-20": {
+  "ranks": 65,
+  "cvpca_power_law_from_rank_11": true,
+  "cvpca_power_law_from_rank_1": true,
+  "broken_power_law_from_rank_1": true
+ },
+ "MP034_2017-09-11": {
+  "ranks": 65,
+  "cvpca_power_law_from_rank_11": true,
+  "cvpca_power_law_from_rank_1": true,
+  "broken_power_law_from_rank_1": true
+ }
+}

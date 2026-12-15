@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "How many signal dimensions can two repeats certify? Confidence bands for neural eigenspectra, and why a fitted slope need not reveal latent dimension"
+abstract: "Unrefereed research candidate. In the public recordings studied here, mice saw thousands of images, each shown twice, while about 10,000 brain cells were recorded at once. Part of the response comes back when an image is shown again, and the rest is noise. A signal dimension is one independent pattern of activity across the cells that is reproducible; the eigenspectrum lists how much the response varies along each such pattern, from strongest to weakest. This paper asks how many patterns two showings can establish beyond the noise, and what the slope of the list says about the complexity of the underlying code. Theorems 1 and 2: lower and upper bounds on every signal eigenvalue at once, from two repeats. Some images choose promising directions and the others test them, so the unknown noise covariance cancels. The proof assumes Gaussian noise that is independent across presentations and has one covariance matrix. Seven public recordings of mouse visual cortex (six mice, 9,039 to 14,062 neurons, 2,366 to 2,800 images): 42 to 65 dimensions certified per recording at a nominal 95% level. The recordings depart from the noise assumption, and a cautious empirical correction, which has no proof, gives 29 to 63. A certified count is a lower bound, not the dimension of the code. The same noise assumption with one error radius for all directions (Theorem 3) certifies at most two dimensions in any of the seven recordings. The bands are wide and leave the exponent of a power-law spectrum largely open: over all certified ranks the largest exponent that fits inside the band is between 1.15 and 1.70, and the smallest is at most 0.05. Theorem 4: for a solvable model of rectified neurons reading a d-dimensional state, the limiting power law conjectured by Schmutz et al. is proved, with its constant, for every rectification power and bias. In that model, not in the recordings, the slope over the ranks usually fitted (11 to 500) can be far from its limit: for a 16-dimensional state it is 1.8 to 2.5 instead of 1.2, and would be read as three to five dimensions. Scope: The 95% level is exact only for Gaussian noise with one covariance, and is therefore nominal for the recordings. In a check that mismatched the two repeats, one recording (MP033) gave 14 false alarms in 200, where about 5 would match the nominal rate; the other six gave 0 to 3. The target is the reproducible response to the images shown, after preprocessing, and would include any effect that recurs with the order of presentation. Seven recordings from six mice support no statement about mice in general. The solvable model is not proposed as a description of responses to natural images. Assurance: AI-assisted; internally checked; not peer reviewed; not formalised in a proof assistant. At release the frozen package was replayed once from a fresh extraction: the eight programs that need no recordings regenerated every result file, table and figure they write, byte for byte, and altered copies were rejected. That replay did not reprocess the recordings. In a separate internal rerun, three of the seven recordings were reprocessed from the public files and gave identical result files."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-15"
+doi: "10.5281/zenodo.25244384"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25244384"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.25244383"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/certified-neural-eigenspectra"
+url: "https://evidencepress.org/releases/certified-neural-eigenspectra/"
+license:
+  - CC0-1.0
+  - MIT
+keywords:
+  - "neural population coding"
+  - "eigenspectrum"
+  - "dimensionality"
+  - "confidence bounds"
+  - "repeated stimuli"
+  - "largest root"
+  - "calcium imaging"
+  - "power law"
+  - "kernel spectra"
+preferred-citation:
+  type: article
+  title: "How many signal dimensions can two repeats certify? Confidence bands for neural eigenspectra, and why a fitted slope need not reveal latent dimension"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.25244384"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

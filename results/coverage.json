@@ -1,0 +1,106 @@
+{
+ "design": {
+  "neurons": 300,
+  "stimuli": 600,
+  "k": 30,
+  "runs": 400,
+  "noise_to_signal_single_trial": 2.0,
+  "joint_delta": 0.05
+ },
+ "critical": [
+  2.333,
+  0.3765
+ ],
+ "rows": {
+  "inside: equal independent noise": {
+   "lower_failures": 0,
+   "upper_failures": 0,
+   "median_modes_certified": 17.0,
+   "median_lower_over_truth_mode1": 0.5666,
+   "median_upper_over_truth_mode1": 1.127
+  },
+  "inside: 30% of noise shared across neurons": {
+   "lower_failures": 0,
+   "upper_failures": 0,
+   "median_modes_certified": 16.0,
+   "median_lower_over_truth_mode1": 0.5681,
+   "median_upper_over_truth_mode1": 1.26
+  },
+  "inside: noise aligned with the signal": {
+   "lower_failures": 0,
+   "upper_failures": 0,
+   "median_modes_certified": 10.0,
+   "median_lower_over_truth_mode1": 0.02228,
+   "median_upper_over_truth_mode1": 2.573
+  },
+  "inside: one noise direction only": {
+   "lower_failures": 0,
+   "upper_failures": 0,
+   "median_modes_certified": 29.0,
+   "median_lower_over_truth_mode1": 0.6988,
+   "median_upper_over_truth_mode1": 8.787
+  },
+  "outside: heavy-tailed noise (t, 5 d.f.)": {
+   "lower_failures": 0,
+   "upper_failures": 0,
+   "median_modes_certified": 17.0,
+   "median_lower_over_truth_mode1": 0.5675,
+   "median_upper_over_truth_mode1": 1.129
+  },
+  "outside: noise s.d. proportional to response": {
+   "lower_failures": 0,
+   "upper_failures": 0,
+   "median_modes_certified": 16.0,
+   "median_lower_over_truth_mode1": 0.5643,
+   "median_upper_over_truth_mode1": 1.265
+  },
+  "outside: lognormal noise level per stimulus": {
+   "lower_failures": 0,
+   "upper_failures": 0,
+   "median_modes_certified": 20.0,
+   "median_lower_over_truth_mode1": 0.6002,
+   "median_upper_over_truth_mode1": 1.609
+  },
+  "outside: one stimulus with 100 times the noise s.d.": {
+   "lower_failures": 400,
+   "upper_failures": 0,
+   "median_modes_certified": 17.0,
+   "median_lower_over_truth_mode1": 12.22,
+   "median_upper_over_truth_mode1": 144.3
+  },
+  "outside: correlation 0.5 between successive stimuli": {
+   "lower_failures": 0,
+   "upper_failures": 0,
+   "median_modes_certified": 16.0,
+   "median_lower_over_truth_mode1": 0.5691,
+   "median_upper_over_truth_mode1": 1.265
+  },
+  "outside: correlation 0.9 between successive stimuli": {
+   "lower_failures": 0,
+   "upper_failures": 0,
+   "median_modes_certified": 19.0,
+   "median_lower_over_truth_mode1": 0.5906,
+   "median_upper_over_truth_mode1": 1.298
+  },
+  "outside: slow component common to both repeats (5% of signal)": {
+   "lower_failures": 0,
+   "upper_failures": 0,
+   "median_modes_certified": 17.0,
+   "median_lower_over_truth_mode1": 0.5706,
+   "median_upper_over_truth_mode1": 1.269
+  },
+  "outside: slow component common to both repeats (50% of signal)": {
+   "lower_failures": 400,
+   "upper_failures": 0,
+   "median_modes_certified": 17.0,
+   "median_lower_over_truth_mode1": 1.691,
+   "median_upper_over_truth_mode1": 3.605
+  },
+  "no signal: equal independent noise": {
+   "runs_with_any_certified_mode": 1
+  },
+  "no signal: 30% shared noise": {
+   "runs_with_any_certified_mode": 1
+  }
+ }
+}

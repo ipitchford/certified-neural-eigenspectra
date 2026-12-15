@@ -1,0 +1,20 @@
+\begin{table}[tbp]\centering\small
+\caption{Failures of the certified band in 400 synthetic recordings per row (300 neurons, 600 images, $k=30$, single-trial noise variance twice the signal variance). ``Inside'' and ``outside'' refer to the assumptions. A lower failure means that at least one lower bound exceeded the true eigenvalue. The last two columns are medians of bound over truth for the largest eigenvalue.}\label{tab:coverage}
+\setlength{\tabcolsep}{4.2pt}\begin{tabular}{p{7.6cm}rrrrr}\toprule
+Noise & \shortstack{Lower\\failures} & \shortstack{Upper\\failures} & \shortstack{Dims\\certified} & \shortstack{Lower/\\true $\lambda_1$} & \shortstack{Upper/\\true $\lambda_1$} \\ \midrule
+\emph{Inside.} equal independent noise & 0 & 0 & 17 & 0.57 & 1.13 \\
+\emph{Inside.} 30\% of noise shared across neurons & 0 & 0 & 16 & 0.57 & 1.26 \\
+\emph{Inside.} noise aligned with the signal & 0 & 0 & 10 & 0.02 & 2.57 \\
+\emph{Inside.} one noise direction only & 0 & 0 & 29 & 0.70 & 8.79 \\
+\emph{Outside.} heavy-tailed noise (t, 5 d.f.) & 0 & 0 & 17 & 0.57 & 1.13 \\
+\emph{Outside.} noise s.d. proportional to response & 0 & 0 & 16 & 0.56 & 1.26 \\
+\emph{Outside.} lognormal noise level per stimulus & 0 & 0 & 20 & 0.60 & 1.61 \\
+\emph{Outside.} one stimulus with 100 times the noise s.d. & 400 & 0 & 17 & 12.22 & 144.30 \\
+\emph{Outside.} correlation 0.5 between successive stimuli & 0 & 0 & 16 & 0.57 & 1.26 \\
+\emph{Outside.} correlation 0.9 between successive stimuli & 0 & 0 & 19 & 0.59 & 1.30 \\
+\emph{Outside.} slow component common to both repeats (5\% of signal) & 0 & 0 & 17 & 0.57 & 1.27 \\
+\emph{Outside.} slow component common to both repeats (50\% of signal) & 400 & 0 & 17 & 1.69 & 3.60 \\
+\emph{No signal at all.} equal independent noise & 1 & -- & -- & -- & -- \\
+\emph{No signal at all.} 30\% shared noise & 1 & -- & -- & -- & -- \\
+\bottomrule\end{tabular}
+\end{table}

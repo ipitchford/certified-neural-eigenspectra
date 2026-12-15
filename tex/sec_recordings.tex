@@ -1,0 +1,29 @@
+\section{Seven public recordings}\label{sec:recordings}
+\emph{Goal: see what the band says about real data, and how far the data depart from its assumptions.}
+
+\paragraph{Data.} Stringer et al.\ \cite{stringer2019,stringerdata} recorded 9,039 to 14,062 neurons per session in mouse visual cortex by calcium imaging, while 2,800 natural images were shown twice in the same order. There are seven such sessions from six mice. We standardise each neuron by its spontaneous activity, remove 32 directions of spontaneous activity as the original study did (see \cref{rem:projection}), divide by the square root of the number of neurons, and keep every image that was shown twice (2,366 to 2,800 per session). The analysis rule was fixed on one recording, MP034, before the other six were analysed: the first 30\% of images choose $k=80$ directions, and the joint failure budget is 0.05.
+
+\input{tex/tab_recordings}
+\begin{figure}[tbp]\centering
+\includegraphics[width=\linewidth]{figures/bands.pdf}
+\caption{Certified bands (blue), split-repeat estimates (black, positive values only) and the single error radius of \cref{thm:global} (dashed) in seven recordings. The number after each name is the number of certified dimensions. Above the dashed line an estimate would be certified by the single radius alone. Where the lower edge ends, two repeats do not exclude zero signal with this method.}\label{fig:bands}
+\end{figure}
+
+\paragraph{Result.} \Cref{tab:recordings,fig:bands} show 42 to 65 certified signal dimensions per recording. The single radius certifies none in five recordings, one in the sixth and two in the seventh. Both use the same data and the same noise assumption; the gain comes from testing chosen directions instead of all directions.
+
+The band is wide. For the largest eigenvalue the upper bound is 4 to 10 times the lower bound. The width matters for the debate about the shape of the spectrum. A power law $j^{-s}$ passes through the band over all certified ranks for every $s$ from at most 0.05 up to between 1.15 and 1.70, depending on the recording. From rank 11 onward the upper limit is at least 3.3. So a spectrum close to $1/j$ is compatible with every recording. The published single exponents and the published broken power laws for the same recordings \cite{pospisil2025} also pass through the bands when the amplitude is left free. These data, taken without further assumptions, support statements about how many dimensions carry signal, and exclude a steep fall over the first few dozen ranks. They do not settle a power-law exponent or a change of slope. Analyses that do so rely on additional structure.
+
+\subsection{How far do the recordings depart from the assumptions?}\label{sec:diagnostics}
+The stated level is exact only for independent Gaussian noise with one covariance. We therefore ran five checks, reported in \cref{tab:diagnostics}. They use the 80 selected directions and the certification images.
+
+\input{tex/tab_diagnostics}
+
+\emph{False alarms.} Pairing image $s$ in the first repeat with image $s+h$ in the second removes the common signal but keeps real noise. Over 200 values of $h$, the method certified some dimension in 0, 0, 1, 0, 3, 14 and 1 cases, in the order of the table, against a nominal rate of at most 2.5\%, or 5 cases. One recording, MP033, is thus above the nominal rate. The cases are not independent, and the signal now acts as extra noise, so this check is only a rough guide.
+
+\emph{Products at non-zero lag.} If the reproducible responses to images $h\ne0$ apart were unrelated, the product between repeats would be zero on average at that lag. At $h=1$ it ranges from $-6.1$\% to $4.0$\% of its value at $h=0$, where chance variation is about 1\%. So the reproducible responses to successive images are related in most recordings, as carry-over from the preceding image would produce. The check does not identify the cause. Because both repeats used one order, any such carry-over would be counted in $\Ev$ as signal.
+
+\emph{Shape of the noise.} In coordinates where noise is uncorrelated, the median excess kurtosis is 0.9 to 2.2 (zero for a Gaussian). Noise energy is 3 to 13 times larger for the tenth of images with the largest responses than for the tenth with the smallest. The assumption of one common covariance is therefore not met.
+
+\emph{Cost of that departure.} To see how much it matters, we built artificial noise from recorded noise. Images with similar response size were paired, given random signs, and their sum and difference took the roles of the noise in $\Av$ and $\Dv$. The 95\% point of the largest root then exceeded its Gaussian value in every recording, by a factor of 1.04 to 1.23. If both critical values are raised by that factor, the number of certified dimensions falls to between 29 and 63. We suggest reading this as the more cautious count. It is an empirical correction without a proof.
+
+\emph{Other choices.} The last column of \cref{tab:diagnostics} varies $k$, the split and the preprocessing. With $k=40$ the count cannot exceed 40. The other counts lie between 34 and 83. These alternatives were not used to choose the rule.

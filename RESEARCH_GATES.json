@@ -1,0 +1,218 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 15 December 2026 for 0.1.0-candidate from internal AI-assisted reviews and audits, REVIEW.md and the paper. The Evidence Press catalogue (https://evidencepress.org/feed.json, checked 15 December 2026) holds no earlier release on neural eigenspectra. This file records scrutiny performed, not historical priority; a negative search is not proof of novelty.",
+ "contributionMap": [
+  {
+   "claim": "Theorems 1 and 2: simultaneous lower and upper bounds on all signal eigenvalues from two repeats, for any noise covariance common to all presentations",
+   "unit": "statement",
+   "paperLocation": "Section 3, Appendix A",
+   "searches": [
+    {
+     "date": "2026-12-15",
+     "query": "error bars or confidence bounds for noise-corrected signal eigenspectra; variance-component covariance spectra; largest-root inference; split-repeat covariance",
+     "corpus": "web and citation-index searches; Fan and Johnstone 2019, Fan, Johnstone and Sun 2018, Pospisil and Pillow 2025, Kay et al. 2025; the Evidence Press catalogue (feed.json, 15 December 2026); internal reviews, 15 December 2026 (private input, not shipped)"
+    }
+   ],
+   "closestPriorWork": "Roy and Bose 1953 and Wijsman 1979 (simultaneous largest-root inference); Fan, Johnstone and Sun 2018 (large-sample theory); Kay et al. 2025 (split-repeat covariance)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "the distribution theory is classical and credited; the use after sample splitting is the stated addition; no priority claim"
+  },
+  {
+   "claim": "Method: choose directions on some images and test them on others, so that the unknown noise covariance cancels in the ratio of average to difference",
+   "unit": "method",
+   "paperLocation": "Section 3",
+   "searches": [
+    {
+     "date": "2026-12-15",
+     "query": "error bars or confidence bounds for noise-corrected signal eigenspectra; variance-component covariance spectra; largest-root inference; split-repeat covariance",
+     "corpus": "web and citation-index searches; Fan and Johnstone 2019, Fan, Johnstone and Sun 2018, Pospisil and Pillow 2025, Kay et al. 2025; the Evidence Press catalogue (feed.json, 15 December 2026); internal reviews, 15 December 2026 (private input, not shipped)"
+    }
+   ],
+   "closestPriorWork": "Roy and Bose 1953; Wijsman 1979; Johnstone 2008",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "sample splitting and largest-root tests are each standard; no priority claim"
+  },
+  {
+   "claim": "Certified counts and noise diagnostics for seven public recordings",
+   "unit": "object",
+   "paperLocation": "Section 5, Tables 3 and 4",
+   "searches": [
+    {
+     "date": "2026-12-15",
+     "query": "error bars or confidence bounds for noise-corrected signal eigenspectra; variance-component covariance spectra; largest-root inference; split-repeat covariance",
+     "corpus": "web and citation-index searches; Fan and Johnstone 2019, Fan, Johnstone and Sun 2018, Pospisil and Pillow 2025, Kay et al. 2025; the Evidence Press catalogue (feed.json, 15 December 2026); internal reviews, 15 December 2026 (private input, not shipped)"
+    },
+    {
+     "date": "2026-12-15",
+     "query": "reading latent dimension from a fitted spectral slope; finite-rank onset of limiting laws",
+     "corpus": "Schmutz et al. 2025; Stringer et al. 2019; Pospisil and Pillow 2025; internal reviews, 15 December 2026 (private input, not shipped)"
+    }
+   ],
+   "closestPriorWork": "Stringer et al. 2019; Pospisil and Pillow 2025 (bootstrap intervals for moments and exponents)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "the data and earlier estimates are credited; the published shapes lie inside the bands"
+  },
+  {
+   "claim": "Theorem 4: limiting power law with its constant for every rectification power and bias",
+   "unit": "statement",
+   "paperLocation": "Section 6, Appendix B",
+   "searches": [
+    {
+     "date": "2026-12-15",
+     "query": "proof of Conjecture 1 of Schmutz et al. 2025; eigenvalue decay of rectified-power kernels on the sphere; random-bias ReLU features",
+     "corpus": "web searches; titles of ten citing papers returned by Semantic Scholar; He et al. 2026; Bietti and Bach 2021; internal reviews, 15 December 2026 (private input, not shipped)"
+    }
+   ],
+   "closestPriorWork": "Schmutz et al. 2025 (conjecture); Bietti and Bach 2021 (exponent for integer powers from kernel smoothness); He et al. 2026 (ReLU with random bias)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "the conjecture and the kernel route are credited; no priority claim"
+  },
+  {
+   "claim": "In the solvable model the slope over ranks 11 to 500 is far from the limiting exponent; exact 10% onset rank for dimension 16 at zero bias (Proposition 1)",
+   "unit": "identification",
+   "paperLocation": "Section 6, Table 5, Appendix C",
+   "searches": [
+    {
+     "date": "2026-12-15",
+     "query": "reading latent dimension from a fitted spectral slope; finite-rank onset of limiting laws",
+     "corpus": "Schmutz et al. 2025; Stringer et al. 2019; Pospisil and Pillow 2025; internal reviews, 15 December 2026 (private input, not shipped)"
+    }
+   ],
+   "closestPriorWork": "Schmutz et al. 2025 (model, simulations and statement that natural-image responses are not well described by it)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "one model family; not a statement about recordings"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Schmutz et al. 2025, High-dimensional neuronal activity from low-dimensional latent dynamics",
+   "usedFor": "the model, Conjecture 1 and its scope for natural images",
+   "readWhat": "text of the model, the conjecture and the discussion of natural images",
+   "evidenceLocator": "https://doi.org/10.52202/085713-3949",
+   "date": "2026-12-15"
+  },
+  {
+   "citation": "He, Lao, Lu and Zhang 2026, Phase transition from random features to fully trainable networks",
+   "usedFor": "closest limiting law, random bias",
+   "readWhat": "Proposition 4.1 and Corollary C.4, statement and proof",
+   "evidenceLocator": "https://doi.org/10.48550/arXiv.2610.31663",
+   "date": "2026-12-15"
+  },
+  {
+   "citation": "Bietti and Bach 2021, Deep equals shallow for ReLU networks in kernel regimes",
+   "usedFor": "exponent from kernel smoothness for integer powers",
+   "readWhat": "Theorem 1 and Appendix B",
+   "evidenceLocator": "https://doi.org/10.48550/arXiv.2009.14397",
+   "date": "2026-12-15"
+  },
+  {
+   "citation": "Fan, Johnstone and Sun 2018, Spiked covariances and principal components analysis in high-dimensional random effects models",
+   "usedFor": "large-sample theory for variance components",
+   "readWhat": "Introduction and Theorem 3.4",
+   "evidenceLocator": "https://doi.org/10.48550/arXiv.1806.09529",
+   "date": "2026-12-15"
+  },
+  {
+   "citation": "Stringer et al. 2019, High-dimensional geometry of population responses in visual cortex",
+   "usedFor": "recording design and preprocessing",
+   "readWhat": "Methods: order of images, timing, removal of 32 spontaneous components",
+   "evidenceLocator": "https://doi.org/10.1038/s41586-019-1346-5",
+   "date": "2026-12-15"
+  },
+  {
+   "citation": "Tropp 2015, An introduction to matrix concentration inequalities",
+   "usedFor": "constants of the matrix Bernstein bound",
+   "readWhat": "Theorem 7.7.1",
+   "evidenceLocator": "https://doi.org/10.1561/2200000048",
+   "date": "2026-12-15"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "The 95% level is proved for Gaussian noise with one covariance; the recordings depart from this",
+   "closingQuestion": "Is there a bound that allows noise to change with the image?",
+   "triedOrSearched": "five checks on the recordings; synthetic recordings outside the assumptions; an empirical correction without proof",
+   "estimatedCost": "research problem",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "two repeats give little information on image-dependent noise",
+   "whyNotClosedNow": "outside this paper; stated in Sections 5 and 8"
+  },
+  {
+   "limitation": "Both repeats used one image order, so carry-over or repeated drift counts as signal",
+   "closingQuestion": "What do recordings with a new random order in each repeat show?",
+   "triedOrSearched": "products between repeats at non-zero lag; synthetic slow components",
+   "estimatedCost": "new recordings",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs new data",
+   "whyNotClosedNow": "outside this paper; stated in Sections 5 and 8"
+  },
+  {
+   "limitation": "The bands are wide and leave the power-law exponent largely open",
+   "closingQuestion": "Which weak shape assumptions narrow the band while keeping a guarantee?",
+   "triedOrSearched": "published shapes compared with the bands",
+   "estimatedCost": "research problem",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs a different theorem",
+   "whyNotClosedNow": "outside this paper; stated in Sections 5 and 8"
+  },
+  {
+   "limitation": "The method is conservative and no optimality is claimed",
+   "closingQuestion": "What is the best possible certified count for a given signal strength?",
+   "triedOrSearched": "synthetic recordings; planning thresholds",
+   "estimatedCost": "research problem",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs matching lower bounds",
+   "whyNotClosedNow": "outside this paper; stated in Sections 5 and 8"
+  },
+  {
+   "limitation": "Seven recordings from six mice",
+   "closingQuestion": "Do other animals and areas give similar counts?",
+   "triedOrSearched": "stated in Section 8",
+   "estimatedCost": "further public data",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "no population claim is made",
+   "whyNotClosedNow": "outside this paper; stated in Sections 5 and 8"
+  },
+  {
+   "limitation": "The solvable model is not a description of responses to natural images",
+   "closingQuestion": "How do slopes over recorded ranks behave in models fitted to such responses?",
+   "triedOrSearched": "stated in Section 6",
+   "estimatedCost": "research problem",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "separate modelling question",
+   "whyNotClosedNow": "outside this paper; stated in Sections 5 and 8"
+  },
+  {
+   "limitation": "Not peer reviewed; nothing is formalised in a proof assistant",
+   "closingQuestion": "Can a specialist referee confirm the proofs?",
+   "triedOrSearched": "internal AI-assisted reviews and audits; a second implementation",
+   "estimatedCost": "weeks of specialist reading",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs external refereeing",
+   "whyNotClosedNow": "outside this paper; stated in Sections 5 and 8"
+  }
+ ],
+ "extensionScout": {
+  "by": "review lead, with the internal AI-assisted review",
+  "date": "2026-12-15",
+  "proposals": [
+   "replace the single error radius by bounds in directions chosen on held-out images",
+   "apply the method to the public recordings",
+   "report slopes over fitted ranks for several dimensions and biases",
+   "add a planning table"
+  ],
+  "actions": [
+   "Theorem 1 and its test on synthetic recordings (Table 2)",
+   "Section 5, Tables 3 and 4, Figure 1",
+   "Table 5 and Figure 2",
+   "Tables 6 and 7"
+  ]
+ }
+}

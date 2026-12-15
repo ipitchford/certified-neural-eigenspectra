@@ -1,0 +1,22 @@
+\begin{abstract}
+\noindent How many independent patterns of neural response to a set of images are real, when each image was shown only twice? We give a method that answers ``at least this many'' and bounds every eigenvalue of the signal covariance from below and above at once. Some images are used to choose promising directions and the others to test them. In the chosen directions the unknown noise covariance cancels, so the bounds stay informative when neurons outnumber images. The guarantee assumes Gaussian noise that is independent across presentations and has one covariance matrix. Applied to seven public recordings of mouse visual cortex, with 9,000 to 14,000 neurons each, the method certifies 42 to 65 signal dimensions per recording at a nominal 95\% level; an error bound that treats all directions alike certifies at most two. The recordings depart from the noise assumption, and an empirical correction lowers the counts to 29 to 63. The bands leave the exponent of a power-law spectrum largely open. We also examine what such an exponent could say about the dimension of the underlying code. For a solvable model of rectified neurons reading a $d$-dimensional state we prove the limiting power law for every rectification power and bias, as conjectured by Schmutz et al. We then compute the slope over the ranks usually fitted. For $d=16$ it is 1.8 to 2.5 instead of the limiting 1.2, and would be read as three to five dimensions.
+\end{abstract}
+
+\section{Introduction}
+\paragraph{The question.} Show an animal a few thousand images, record thousands of neurons, and arrange the responses as a matrix. Its eigenspectrum describes how the variance of the response is spread over independent patterns, or dimensions. A spectrum that falls slowly means that many dimensions are in use. Stringer et al.\ \cite{stringer2019} found that in mouse visual cortex the spectrum falls roughly as one over rank, and later work has debated both the estimate \cite{pospisil2025} and what it implies about the code \cite{schmutz2025}. The difficulty is noise: in these recordings most of the variance in a single trial is not reproduced when the image is shown again. Showing every image twice separates signal from noise on average. But how certain can one be of the separated spectrum?
+
+\paragraph{The answer, in words.} Two repeats of a few thousand images are enough to certify several dozen signal dimensions. They are not enough to fix the exponent of a power law without further assumptions. And even a perfectly known slope, measured over a few hundred ranks, need not reveal the dimension of the code that produced it.
+
+\paragraph{Who can use this.} Anyone who records responses to repeated stimuli can use the band to state how many dimensions are beyond doubt under stated noise assumptions, to check a fitted spectrum, or to plan how many stimuli and repeats a study needs. Theorists can use the model results to see how far a limiting law is from measurable ranks.
+
+\paragraph{Contributions.}
+\begin{itemize}[itemsep=1pt]
+\item Lower bounds for all signal eigenvalues at once from split samples, valid for any noise covariance (\cref{thm:lower}), matching upper bounds (\cref{thm:upper}), and a sharpened single error radius for comparison (\cref{thm:global}).
+\item Tests on synthetic recordings inside and outside the assumptions (\cref{tab:coverage}).
+\item Bands and noise checks for seven public recordings (\cref{tab:recordings,tab:diagnostics,fig:bands}).
+\item A proof of the limiting law of the solvable model, with its constant, for every power and bias (\cref{thm:population}).
+\item Slopes over measurable ranks in that model (\cref{tab:slope}), with one exactly computed onset rank (\cref{prop:onset}).
+\item Planning tables and reporting advice (\cref{sec:planning}).
+\end{itemize}
+
+\paragraph{Roadmap.} \Cref{sec:setup} fixes the target and the notation. \Cref{sec:band} gives the idea and the bounds. \Cref{sec:tests} tests them where the truth is known, and \cref{sec:recordings} applies them to recordings. \Cref{sec:model} turns to the model. \Cref{sec:planning} is for readers planning an experiment and can be read on its own. \Cref{sec:status} lists every claim with its basis and limits, and \cref{sec:related} relates the work to earlier studies. Proofs are in the appendices.

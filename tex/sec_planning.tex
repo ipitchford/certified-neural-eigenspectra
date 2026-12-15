@@ -1,0 +1,49 @@
+\section{Planning a recording and reporting a spectrum}\label{sec:planning}
+\emph{Goal: turn the theorems into advice.}
+
+\paragraph{How strong must a dimension be?} In one direction let $\varsigma$ be the variance of the signal over images divided by the noise variance of a single presentation. For large samples the averaged moment is proportional to $\varsigma+1/R$ and the noise moment to $(R-1)/R$, where $R$ is the number of repeats. Our code searches $\eps\le3$, so its lower bound can be positive only once
+\[
+\varsigma>\frac{(w+r/3)(R-1)-1}{R}.
+\]
+\Cref{tab:planning,tab:split} evaluate this threshold. It is a guide, because it treats directions separately and assumes that the selection images find them. Two patterns stand out. With two repeats, the threshold falls roughly as the square root of the number of images, and examining fewer directions lowers it. For a fixed number of presentations, more repeats of fewer images lower the threshold further: at 5,600 presentations it is 0.29 for 2,800 images shown twice and 0.12 for 700 images shown eight times. The price is that the target changes. Fewer images give the signal covariance of a smaller list, which says less about images that were not shown and cannot have rank above the number of images minus one. The number of neurons does not appear in the threshold. More neurons help only by raising $\varsigma$, when signal is shared more widely than noise.
+
+\input{tex/tab_planning}
+\input{tex/tab_split}
+
+\paragraph{Recommended steps.}
+\begin{enumerate}[itemsep=1pt]
+\item Show the images in a \emph{different random order in each repeat}. In a fixed order, any carry-over from the preceding image, and any slow drift that repeats, cannot be told apart from responses to the image.
+\item Fix the selection set, $k$ and the failure budget before looking at the results.
+\item Inspect the noise: false alarms after mismatching repeats, products between repeats at non-zero lag, kurtosis, and noise size against response size (\cref{sec:diagnostics}). Look for single images with extreme noise.
+\item Report the number of certified dimensions and the band, not only a fitted slope.
+\item If you fit a power law, report every exponent the band admits and the ranks used.
+\item Do not convert a slope to a latent dimension without computing the model's spectrum over the same ranks, with the same numbers of neurons and images.
+\end{enumerate}
+
+\paragraph{Which tool for which question.} The band answers ``what is certain about this recording?''. It makes no assumption about the shape of the spectrum and is correspondingly cautious. Methods that assume a parametric shape, such as the eigenmoment method of Pospisil and Pillow \cite{pospisil2025}, can say much more about the tail if the shape is right. Generative modelling of signal and noise \cite{kay2025} gives estimates of both covariances. Bias-corrected participation ratios \cite{chun2025} summarise dimension in one number. The band is a check on such estimates and does not replace them.
+
+\section{What is established, and how}\label{sec:status}
+\begin{table}[tbp]\centering\small
+\caption{Claims and their status. None of the proofs is formalised in a proof assistant.}\label{tab:status}
+\begin{tabular}{p{6.1cm}p{3.1cm}p{5.3cm}}\toprule
+Claim & Basis & Limits\\\midrule
+Lower and upper bounds at all ranks (\cref{thm:lower,thm:upper}) & Proof & Gaussian noise, independent across presentations, one covariance\\
+Single radius (\cref{thm:global}) & Proof & Same assumption; usually too wide\\
+Certified dimensions in recordings (\cref{tab:recordings}) & Computation from public data & Nominal 95\% per recording, not joint over recordings; the assumption is examined, not proved\\
+Behaviour when assumptions fail (\cref{tab:coverage}) & Simulation & Examples only\\
+Limiting law of the model (\cref{thm:population}) & Proof & Spherical latent state, Gaussian weights, fixed bias\\
+Slopes over ranks 11--500 (\cref{tab:slope}) & Numerical quadrature and sampling & ReLU neurons, listed dimensions and biases\\
+Onset rank (\cref{prop:onset}) & Proof with exact integers & $d=16$, zero bias, 10\% tolerance\\
+Population to recording (\cref{prop:sampling}) & Proof & Scaling only; empty at present recording sizes except $d=2$\\\bottomrule
+\end{tabular}
+\end{table}
+\Cref{tab:status} lists each claim with its basis. The main limitations are these.
+\begin{itemize}[itemsep=1pt]
+\item The 95\% level is exact only for Gaussian noise with one covariance. The recordings depart from this, and \cref{tab:diagnostics} shows by how much.
+\item The target is the covariance of reproducible activity for the images shown, after preprocessing. It would include any effect that recurs with the sequence.
+\item A certified count is a lower bound. Ranks beyond it may carry signal that two repeats cannot certify with this method. We do not claim that the method is optimal.
+\item Seven recordings from six mice do not support a statement about mice in general.
+\end{itemize}
+
+\section{Relation to earlier work}\label{sec:related}
+Stringer et al.\ \cite{stringer2019} introduced these recordings and cross-validated principal component analysis, reported spectra close to $1/j$, and connected decay faster than $1+2/d$ to smoothness of the code. Pospisil and Pillow \cite{pospisil2025} found that estimator biased under realistic conditions, proposed an eigenmoment estimator with bootstrap intervals, and found a broken power law to fit better than a single one. Kay et al.\ \cite{kay2025} describe the split-repeat covariance and a generative model of signal and noise. Ahlheim and Love \cite{ahlheim2018} estimate functional dimension from cross-validated reconstructions. Statistical theory for covariance components in repeated-measures designs is well developed for large samples \cite{fanjohnstone2019,fan2018}. Our lower bound uses no new distribution theory: simultaneous intervals based on the largest root go back to Roy and Bose \cite{roybose1953}, and accurate approximations to its critical values exist \cite{johnstone2008}. What we add is their use after sample splitting to bound eigenvalues from below when neurons outnumber images, the matching upper bounds, the analysis of public recordings, the proof of the limiting law for every power and bias, and the comparison of that law with ranks that can be recorded. We searched the literature for these results and did not find them, but a search cannot establish priority and we make no such claim.

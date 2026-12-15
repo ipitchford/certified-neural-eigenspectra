@@ -1,0 +1,26 @@
+{
+ "onset_rank": "13532210127282281622280",
+ "last_failing_rank": "13532210127282281622279",
+ "ratio_at_last_failing_rank": 1.10078,
+ "blocks": {
+  "2": [
+   17,
+   151
+  ],
+  "4": [
+   152,
+   3891
+  ],
+  "6": [
+   3892,
+   54279
+  ]
+ },
+ "ratio_first_rank_degree4": 0.3357,
+ "ratio_rank_2799": 11.0683,
+ "onset_by_tolerance_scan_to_degree_4000": {
+  "10%": "1.35e+22",
+  "20%": "1.02e+18",
+  "50%": "1.19e+13"
+ }
+}

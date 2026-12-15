@@ -1,0 +1,10 @@
+Environment
+Programs (code/): CPython 3.12 with numpy 2.5.5, scipy 1.18.1 and matplotlib 3.11.2, called through uv as in README.md; one
+thread. onset.py and check_independent.py check with assertions and refuse to run under python -O.
+Recordings: the public data set doi:10.25378/janelia.6845348.v4 (CC BY-NC 4.0), about 0.25 GB per file, is not included. Only
+analyse_recording.py needs it, with up to about 4 GB of memory per recording.
+Paper: pdfLaTeX (TeX Live), three passes of manuscript.tex. Not formalised in a proof assistant.
+Release replay (15 December 2026, macOS on Apple silicon, one thread): CPython 3.12.11 macOS-27.2.1-arm64-arm-64bit numpy 2.5.5 scipy 1.18.1 matplotlib 3.11.2; uv 0.10.4. The eight
+programs that need no recordings left every file in results/, tex/ and figures/ unchanged, byte for byte (REPLAY_RECEIPT.md).
+CI: GitHub runner ubuntu-24.04 with the same package versions. It checks SHA256SUMS, runs every one of those programs except
+check_band.py, and compares the regenerated results and tables with the stored copies: all text and the count of numbers must match exactly, and a number may differ by at most one unit in its last printed digit (maths libraries on Linux and macOS may round differently). Figures are compared byte for byte only in the local replay. Not a locked container.

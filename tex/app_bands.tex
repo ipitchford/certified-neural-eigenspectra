@@ -1,0 +1,59 @@
+\section{Proofs of the certified bands}\label{app:bands}
+\emph{Goal of this appendix: prove \cref{thm:lower,thm:upper,thm:global}. The lower bound uses only the invariance of Gaussian matrices under rotation and whitening. The upper bound uses convexity of matrix norms and Gaussian concentration. For Slepian's inequality and Gaussian concentration see \cite{vershynin2018}.}
+
+Throughout, $\Ev$ is fixed, all $2m$ noise columns are independent $N(0,\Sigma)$, and $V=\Sigma/2$ is the noise covariance of both $\Av$ and $\Dv$. For Gaussian noise, $\tfrac12(E_1+E_2)$ and $\tfrac12(E_1-E_2)$ are independent, which is where the repeat difference becomes an independent copy of the noise in the repeat average. We use
+\begin{equation}\label{eq:chi}
+\Prob\{\chi^2_\nu\le \nu q\}\le \exp\{-\tfrac{\nu}{2}(q-1-\log q)\},\qquad 0<q<1 .
+\end{equation}
+
+\subsection{Lower bounds}
+\begin{proof}[Proof of \cref{thm:lower}]
+Condition on the selection columns; $U$ is then fixed and independent of the certification columns. Let $Q\in\R^{n\times\nu}$ have orthonormal columns with $QQ^\top=H_n$. Put
+\[
+X=U^\top \Ev_{\rm cert}Q,\qquad E=U^\top\tfrac12(E_1+E_2)_{\rm cert}Q,\qquad \widetilde D=U^\top \Dv_{\rm cert}Q .
+\]
+The columns of $E$ and $\widetilde D$ are all independent with law $N(0,V_U)$, $V_U=U^\top VU$, so $E=V_U^{1/2}G$ and $\widetilde D=V_U^{1/2}G'$ with $G,G'$ independent standard normal $k\times\nu$ matrices. Let $R$ be an orthogonal projection of rank $k$ on $\R^\nu$ whose range contains the row space of $X$. It depends on $\Ev$ and $U$ only, so by rotation invariance $(GG^\top,GRG^\top)$ has the law of $(GG^\top,G_RG_R^\top)$, where $G_R$ is the first $k$ columns of $G$, jointly with the independent $G'$. Since $k<\nu$, $G'G'^\top$ is almost surely invertible. By the definition of $w$ and $r$, outside two events of probability at most $\alpha/2$ each,
+\[
+GG^\top\preceq w\,G'G'^\top,\qquad GRG^\top\preceq r\,G'G'^\top ,
+\]
+and hence $EE^\top\preceq w\widetilde D\widetilde D^\top$ and $ERE^\top\preceq r\widetilde D\widetilde D^\top$, whether or not $V_U$ is singular.
+
+Write $M=(X+E)(X+E)^\top$ and $W=\widetilde D\widetilde D^\top$ for the two observed matrices. For any $u\in\R^k$, the vector $X^\top u$ lies in the range of $R$, so $\langle X^\top u,E^\top u\rangle=\langle X^\top u,RE^\top u\rangle$. With $2xy\le \eps x^2+y^2/\eps$,
+\begin{align*}
+u^\top Mu&=\|X^\top u\|^2+2\langle X^\top u,RE^\top u\rangle+\|E^\top u\|^2\\
+&\le(1+\eps)\,u^\top XX^\top u+\eps^{-1}u^\top ERE^\top u+u^\top EE^\top u
+\le(1+\eps)\,u^\top XX^\top u+(w+r/\eps)\,u^\top Wu .
+\end{align*}
+This holds for every $u$ and every $\eps>0$ on the same event, so
+\begin{equation}\label{eq:loewner}
+XX^\top\succeq\frac{M-(w+r/\eps)W}{1+\eps}\qquad\text{for all }\eps>0 .
+\end{equation}
+Finally, $XX^\top=U^\top \Ev_{\rm cert}H_n\Ev_{\rm cert}^\top U$. For each $v\in\R^N$, $v^\top \Ev H\Ev^\top v=\min_a\sum_{s}(v^\top \Ev_s-a)^2$ over all images is at least the same minimum over the certification images, so $\Ev H\Ev^\top\succeq \Ev_{\rm cert}H_n\Ev_{\rm cert}^\top$. The Poincar\'e separation theorem gives $\lambda_j(\Ev H\Ev^\top)\ge\lambda_j(U^\top \Ev H\Ev^\top U)$ for $j\le k$. Divide by $m-1$.
+
+If $w$ and $r$ are replaced by the $\lceil(1-\alpha/2)(B+1)\rceil$-th smallest of $B$ independent Monte Carlo draws, exchangeability of the $B+1$ values shows that each exceedance probability, taken over data and random draws together, is at most $\alpha/2$.
+\end{proof}
+
+\subsection{Upper bounds}
+\begin{proof}[Proof of \cref{thm:upper}]
+Let $v=\|V\|_{\rm op}$ and $\nu=m-1$, and remove the mean with an orthonormal $Q$ as before. If $v=0$ there is no noise and the claim is immediate. Otherwise let $z$ be a unit top eigenvector of $V$. Then $\|\Dv H\|_{\rm op}^2\ge\|z^\top \Dv Q\|^2\sim v\chi^2_\nu$, and \eqref{eq:chi} gives $v\le v_+$ outside an event of probability $e^{-x}$.
+
+For a matrix $Z$ with singular values $s_1\ge s_2\ge\cdots$ let $\|Z\|_{(j)}=(\sum_{i\le j}s_i(Z)^2)^{1/2}$. This is the maximum of $\|P Z\|_F$ over rank-$j$ projections $P$, so it is a norm and is at most $\|Z\|_F$. Since $\Av Q=\Ev Q+E$ with $E=V^{1/2}G$ of mean zero, Jensen's inequality gives $\|\Ev Q\|_{(j)}\le\E\|\Av Q\|_{(j)}$. As a function of $G$, $\|\Av Q\|_{(j)}$ is $\sqrt v$-Lipschitz in the Frobenius norm. Gaussian concentration gives $\|\Av Q\|_{(j)}\ge\E\|\Av Q\|_{(j)}-\sqrt{2xv}$ outside an event of probability $e^{-x}$, one for each $j\le J$. In total there are $J+1$ events and $x=\log((J+1)/\alpha)$. Squaring and dividing by $\nu$ gives \eqref{eq:partial}. If $L_i\le\lambda_i(C)$ for all $i$, then $\lambda_i(C)\ge\max(L_i,\lambda_j(C))$ for $i<j$, so $\lambda_j(C)$ is one of the values $t$ admitted in \eqref{eq:upper}.
+\end{proof}
+
+\subsection{A single radius for all eigenvalues}
+\begin{lemma}[Chevet's inequality with constant one]\label{lem:chevet}
+For fixed $B_1,B_2$ and a standard normal matrix $G$, with probability at least $1-e^{-x}$,
+\[
+\|B_1GB_2\|_{\rm op}\le\|B_1\|_{\rm op}\|B_2\|_F+\|B_1\|_F\|B_2\|_{\rm op}+\sqrt{2x}\,\|B_1\|_{\rm op}\|B_2\|_{\rm op}.
+\]
+\end{lemma}
+\begin{proof}
+For unit vectors $u,z$ put $a=B_1^\top u$, $b=B_2z$. Compare the Gaussian processes $a^\top Gb+\|a\|\|b\|\gamma$ and $\|a\|\langle g,b\rangle+\|b\|\langle h,a\rangle$, with $\gamma,g,h$ independent standard normal. Their variances agree, and the covariance of the first minus that of the second is $(\|a\|\|a'\|-\langle a,a'\rangle)(\|b\|\|b'\|-\langle b,b'\rangle)\ge0$. Slepian's inequality bounds the expected supremum of the first by that of the second, which is at most $\|B_1\|_{\rm op}\|B_2\|_F+\|B_1\|_F\|B_2\|_{\rm op}$. Averaging over $\gamma$ (Jensen) removes it from the first. The map $G\mapsto\|B_1GB_2\|_{\rm op}$ is $\|B_1\|_{\rm op}\|B_2\|_{\rm op}$-Lipschitz, and Gaussian concentration adds the last term.
+\end{proof}
+\begin{proof}[Proof of \cref{thm:global}]
+Work with centred matrices. Since $Y_2=\Ev+E_2$ and $Y_1=\Ev+E_1$,
+\[
+2\nu(\widehat C-C)=(Y_1HE_2^\top+E_2HY_1^\top)+(\Ev HE_1^\top+E_1H\Ev^\top).
+\]
+Condition on $E_1$. The first product is Gaussian with the observed left factor $Y_1$ and noise covariance $2V$; \cref{lem:chevet} bounds it by $\Pi(\|Y_1H\|_{\rm op},\|Y_1H\|_F)$ once $v\le v_+$ and $\operatorname{tr}V\le t_+$. For the second product, the argument of the previous proof gives $\|\Ev H\|_{\rm op}\le\|\Av H\|_{\rm op}+g$ and $\|\Ev H\|_F\le\|\Av H\|_F+g$, and \cref{lem:chevet} applies again. For the trace, $\|\Dv H\|_F^2/\operatorname{tr}V=\sum_iw_iX_i$ with $w_i\ge0$, $\sum_iw_i=1$ and independent $X_i\sim\chi^2_\nu$. Because $\prod_i(1+2sw_i)\ge1+2s$, its Laplace transform is at most that of one $\chi^2_\nu$ variable, so \eqref{eq:chi} holds for it with the same $q$. The events are $v_+$, $t_+$, two products and two signal norms: six, each of probability at most $e^{-x}=\delta/6$. Weyl's inequality transfers the matrix bound to every eigenvalue.
+\end{proof}

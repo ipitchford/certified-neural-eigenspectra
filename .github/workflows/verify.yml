@@ -1,0 +1,64 @@
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      UVR: "uv run --no-project --python 3.12 --with numpy==2.5.5 --with scipy==1.18.1 --with matplotlib==3.11.2 python3 -I -B"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.10.4"
+      - name: Digests
+        run: sha256sum -c SHA256SUMS
+      - name: Run the programs that need no recordings
+        run: |
+          set -euo pipefail
+          for p in onset check_independent planning sampling_budget model_spectrum published_shapes make_tables_figures; do
+            echo "== $p"
+            $UVR "code/$p.py"
+          done
+      - name: Compare the regenerated results and tables with the stored copies
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/compare.py" <<'EOF'
+          import re, subprocess, sys
+          NUM = re.compile(r"[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?")
+          FILES = ["results/" + n + ".json" for n in ("onset", "independent", "planning", "sampling_budget", "model_spectrum",
+                   "published_shapes")] + ["tex/tab_" + n + ".tex" for n in ("coverage", "diagnostics", "planning", "recordings",
+                   "sampling", "slope", "split")]
+          def unit(s):
+              mant, _, exp = s.partition("e")
+              dec = len(mant.split(".")[1]) if "." in mant else 0
+              return 10.0 ** (-dec + (int(exp) if exp else 0))
+          exact = 0
+          for f in FILES:
+              new = open(f).read()
+              old = subprocess.run(["git", "show", "HEAD:" + f], capture_output=True, text=True, check=True).stdout
+              if new == old:
+                  exact += 1
+                  continue
+              if NUM.sub("#", new) != NUM.sub("#", old):
+                  sys.exit(f"{f}: text differs")
+              for u, v in zip(NUM.findall(old), NUM.findall(new)):
+                  if u != v and abs(float(u) - float(v)) > 1.001 * max(unit(u), unit(v)):
+                      sys.exit(f"{f}: {u} against {v}")
+              print(f"{f}: within one unit in the last printed digit")
+          print(f"{exact} of {len(FILES)} files byte-identical")
+          EOF
+          uv run --no-project --python 3.12 python3 -I -B "$RUNNER_TEMP/compare.py"
+          for f in figures/*.pdf; do head -c 5 "$f" | grep -q '%PDF-'; done
+          git checkout -- results figures tex
+          test -z "$(git status --porcelain)"

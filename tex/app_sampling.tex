@@ -1,0 +1,52 @@
+\section{From the population to a recording: a scaling result}\label{app:sampling}
+\emph{Goal of this appendix: bound the distance between the ideal population spectrum and the spectrum of $N$ sampled neurons and $m$ sampled latent states, in the ReLU model without measurement noise. \Cref{tab:sampling} shows that the constants are far too large for present recordings. The result is useful for how the requirement scales, not as an error bar.}
+
+Let $p=1$ and let $a_g(z)=(g\cdot z+c)_+-\E(g\cdot Z+c)_+$ be the centred response, $T=\E\,a_G\otimes a_G$ the population operator with eigenvalues $t_1\ge t_2\ge\cdots$, $f_N(z)=N^{-1/2}(a_{g_1}(z),\dots,a_{g_N}(z))$ the response map of $N$ independent Gaussian readouts, $C_N=\E f_Nf_N^\top$, and $\widehat S$ the covariance (divisor $m$, empirically centred) of $f_N$ at $m$ independent uniform states. For a covariance $B$ and a ridge $\eta>0$ the \emph{leverage} of an observation $y$ is $y^\top(B+\eta I)^{-1}y$: its weight relative to the covariance at scale $\eta$.
+
+\begin{lemma}[after Tropp {\cite[Thm 7.7.1]{tropp2015}}]\label{lem:bernstein}
+Let $y$ be a random vector in a separable Hilbert space with $\|y\|^2\le L$ and $\E\,y\otimes y\preceq B$, where $B\neq0$ is trace class. Put $\beta=\|B\|$ and $h=\log(8\operatorname{tr}B/(\beta\delta))$. The average of $n$ independent copies of $y\otimes y$ differs from its mean by at most $\sqrt{2L\beta h/n}+2Lh/(3n)$ in operator norm, with probability at least $1-\delta$.
+\end{lemma}
+\begin{proof}
+The centred summands have norm at most $L$ and second moment at most $LB$. Apply the intrinsic-dimension Bernstein inequality to the sum and its negative, with variance bound $nLB$. At deviation $\sqrt{2nL\beta h}+2Lh/3$ the exponent is at least $h$, and the threshold of the theorem is met because $h>1$. In infinite dimension project on nested finite-dimensional spaces containing a top eigenvector of $B$ and pass to the limit.
+\end{proof}
+
+\textbf{Neurons.} Write $\mathcal D(\eta)=\sum_jt_j/(t_j+\eta)$ and $\beta=t_1/(t_1+\eta)$. For $b>0$ let $\mathsf Q(\cdot,\cdot)$ be the regularised upper incomplete gamma function and
+\begin{equation}\label{eq:aN}
+\mathsf a=\tau+\sqrt{\frac{2L\beta h}{N}}+\frac{2Lh}{3N},\qquad h=\log\frac{8\mathcal D(\eta)}{\beta\delta},\qquad
+L=\frac{b^2}{d\,\eta},\quad \tau=\frac{\mathsf Q(\frac d2+1,\frac{b^2}2)}{\eta}.
+\end{equation}
+At zero bias one may instead take $L=\frac{b^2}{d}\mathcal D(\eta)$ and $\tau=\beta\,\mathsf Q(\frac d2+1,\frac{b^2}2)$. Apply \cref{lem:bernstein} to $(T+\eta)^{-1/2}a_G\mathbf 1_{\{\|G\|\le b\}}$. Its squared norm is at most $\operatorname{Var}(G\cdot Z)/\eta=\|G\|^2/(d\eta)$, since a 1-Lipschitz function contracts variance. At zero bias homogeneity and the addition theorem give the exact value $\|G\|^2\mathcal D(\eta)/d$. The part cut off has norm at most $\tau$. With probability at least $1-\delta-N\mathsf Q(\frac d2,\frac{b^2}2)$, the operator $T_N=N^{-1}\sum_ia_{g_i}\otimes a_{g_i}$, which shares its non-zero spectrum with $C_N$, obeys
+\begin{equation}\label{eq:neurons}
+-\mathsf a(T+\eta)\preceq T_N-T\preceq\mathsf a(T+\eta).
+\end{equation}
+
+\textbf{Stimuli.} The map $f_N$ is Lipschitz with constant $\|G\|_{\rm op}/\sqrt N$, where $G$ now has rows $g_i$. This is at most $\bar L=1+\sqrt{d/N}+\sqrt{2\log(1/\delta)/N}$ with probability $1-\delta$ \cite{davidson2001}. Smoothness limits leverage: a smooth function cannot be large at one point and small on average.
+\begin{lemma}\label{lem:lipschitz}
+Let $f:\mathbb S^{D}\to\R^N$, $D=d-1\geq1$, be centred and $\bar L$-Lipschitz in chord distance, with covariance $B$. Let $\rho$ be the chord distance from a fixed point to a uniform point, and
+$\mathsf X(w)=\E\min(\rho,w)$, $\mathsf V(w)=\operatorname{Var}\,(w-\rho)_+$. Then for every $z$
+\[
+f(z)^\top(B+\eta I)^{-1}f(z)\le\mathsf K_D(\eta/\bar L^2),\qquad \mathsf K_D(t)=\max_{0\le w\le2}\frac{\mathsf X(w)^2}{t+\mathsf V(w)}=O_D\big(t^{-D/(D+2)}\big)\quad(t\downarrow0).
+\]
+\end{lemma}
+\begin{proof}
+The leverage is the supremum over $v\neq0$ of $\langle v,f(z)\rangle^2/(\operatorname{Var}\langle v,f\rangle+\eta\|v\|^2)$. Let $y=\langle v,f\rangle/(\bar L\|v\|)$, a centred 1-Lipschitz function, with sign chosen so that its maximum $x=y(z_0)$ equals $\max|y|$. Then $x=\E(y(z_0)-y(Z))\le\E\rho=\mathsf X(2)$, so $x=\mathsf X(w)$ for a unique $w\in[0,2]$. Put $\varphi(z)=(w-\|z-z_0\|)_+-(w-x)$; since $\E(w-\rho)_+=w-\mathsf X(w)=w-x$, it has mean zero and variance $\mathsf V(w)$. Where $\|z-z_0\|<w$ we have $\varphi(z)=x-\|z-z_0\|\le y(z)$, and elsewhere $\varphi+(w-x)=0$. Hence $\E y^2-\E\varphi^2=\E(y-\varphi)^2+2\E[(\varphi+w-x)(y-\varphi)]\ge0$, which gives the first claim. For the rate, $y\ge x-\rho$ implies $\E y^2\ge\E(x-\rho)_+^2\ge c_Dx^{D+2}$ for $x\le\E\rho<2$, because the density of $\rho$ is at least a constant times $\rho^{D-1}$ on $[0,\E\rho]$. Maximise $x^2/(t+c_Dx^{D+2})$.
+\end{proof}
+With $\kappa=\mathsf K_D(\eta/\bar L^2)$, $h'=\log(8N/\delta)$ put
+\[
+\mathsf b=\sqrt{\frac{2\kappa h'}m}+\frac{2\kappa h'}{3m},\qquad \mathsf c=\frac1m\Big(\sqrt{\min(N,\kappa)}+\sqrt{2\kappa\log(1/\delta)}\Big)^2 .
+\]
+\Cref{lem:bernstein} applied to $(C_N+\eta)^{-1/2}f_N(Z)$ bounds the stimulus error by $\mathsf b$. The bounded-difference inequality bounds $\|(C_N+\eta)^{-1/2}\bar f\|^2$, the cost of subtracting the empirical mean $\bar f$, by $\mathsf c$. That cost only lowers the covariance.
+
+\begin{proposition}\label{prop:sampling}
+If $\mathsf a<1$ and $\mathsf b+\mathsf c<1$, then with probability at least $1-4\delta-N\mathsf Q(\frac d2,\frac{b^2}2)$, for all $j\le N$,
+\[
+(1-\mathsf a)(1-\mathsf b-\mathsf c)(t_j+\eta)-\eta\le\lambda_j(\widehat S)\le(1+\mathsf a)(1+\mathsf b)(t_j+\eta)-\eta .
+\]
+\end{proposition}
+\begin{proof}
+By the min--max principle \eqref{eq:neurons} multiplies each $t_j+\eta$ by a factor in $[1-\mathsf a,1+\mathsf a]$, and the stimulus step multiplies $\lambda_j(C_N)+\eta$ by a factor in $[1-\mathsf b-\mathsf c,1+\mathsf b]$. The failure events are one for neurons, one for radii, and one each for $\bar L$, $\mathsf b$ and $\mathsf c$.
+\end{proof}
+
+\textbf{Scaling.} At $\eta=t_k$ the power law gives $\mathcal D(\eta)=O(k)$ and $\kappa=O(t_k^{-D/(D+2)})=O(k^{1+1/(d+1)})$. So at zero bias the number of neurons needed grows like $k$ and the number of stimuli like $k^{1+1/(d+1)}$, up to logarithms, for a fixed relative error. These are sufficient conditions. The exponent is the classical one that links the maximum, mean square and Lipschitz constant of a function \cite{nirenberg1959}. We do not claim that it is optimal.
+
+\input{tex/tab_sampling}

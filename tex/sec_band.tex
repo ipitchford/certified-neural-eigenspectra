@@ -1,0 +1,110 @@
+\section{What is recorded and what is estimated}\label{sec:setup}
+\emph{Goal: fix the target of inference, the assumptions and the notation.}
+
+A recording shows $m$ images twice to $N$ neurons. Collect the two sets of responses in $N\times m$ matrices
+\[
+Y_1=\Ev+E_1,\qquad Y_2=\Ev+E_2 .
+\]
+The matrix $\Ev$ is whatever is reproduced by both repeats. Write $H=I-\mathbf 1\mathbf 1^\top/m$ for the operation of subtracting each neuron's mean over images. The target is the \emph{signal covariance of the images that were shown},
+\[
+C=\frac{\Ev H\Ev^\top}{m-1},\qquad \lambda_1\ge\lambda_2\ge\cdots\ge0 \text{ its eigenvalues}.
+\]
+The list $\lambda_1,\lambda_2,\dots$ is the signal \emph{eigenspectrum}: $\lambda_j$ is the variance, over images, along the $j$th strongest direction of the reproducible response. Let
+\[
+\Av=\tfrac12(Y_1+Y_2),\qquad \Dv=\tfrac12(Y_1-Y_2)
+\]
+be the repeat average and half the repeat difference. The \emph{split-repeat estimate} of $C$ is $\widehat C=(\Av H\Av^\top-\Dv H\Dv^\top)/(m-1)$, the symmetrised covariance between repeats \cite{kay2025}.
+
+\begin{assumption}\label{ass:noise}
+All $2m$ noise columns are independent Gaussian vectors with mean zero and one common covariance matrix $\Sigma$.
+\end{assumption}
+Nothing is assumed about $\Sigma$: noise may be shared between neurons in any way and need not be estimated well. The assumption does exclude noise that changes with the image, noise correlated across successive images, and any slow fluctuation that happens to repeat. A fluctuation common to both repeats is, by definition, part of $\Ev$. \Cref{sec:tests,sec:recordings} examine what happens when the assumption fails.
+
+\begin{table}[tbp]\centering\small
+\caption{Notation.}\label{tab:notation}
+\begin{tabular}{ll}\toprule
+Symbol & Meaning\\\midrule
+$N,\ m$ & numbers of neurons and of images (or latent states)\\
+$Y_1,Y_2;\ \Ev$ & responses in the two repeats; reproducible part\\
+$\Av,\ \Dv$ & repeat average; half the repeat difference\\
+$C,\ \lambda_j$ & signal covariance of the shown images; its $j$th eigenvalue\\
+$\widehat C$ & split-repeat estimate of $C$\\
+$\Sigma;\ V=\Sigma/2$ & noise covariance of one presentation; of $\Av$ and of $\Dv$\\
+$U,\ k$ & directions chosen on the selection images; their number\\
+$n,\ \nu$ & number of certification images; degrees of freedom ($n-1$ or $m-1$, as stated)\\
+$w,\ r$ & critical values of two largest-root statistics\\
+$\alpha,\ \delta$ & allowed failure probabilities\\
+$d;\ p,\ c$ & latent dimension; power and bias of the model neuron\\
+$t_j$ & $j$th eigenvalue of the model's infinite population\\
+$\ell$ & degree of a spherical harmonic\\
+$\eta$ & ridge (scale parameter) in \cref{app:sampling}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{A certified band for the eigenspectrum}\label{sec:band}
+\emph{Goal: state lower and upper bounds that hold for all ranks at once, with the reason they work.}
+
+\paragraph{The idea.} The usual way to attach an error bar to a covariance matrix is to bound the largest possible estimation error over all directions. With 10,000 neurons the worst direction is dominated by noise that has nothing to do with the signal, and the error bar exceeds every eigenvalue. But to show that the signal has at least twenty strong dimensions we need not control all directions. It is enough to exhibit twenty good ones. So we use some images to choose a few promising directions and the remaining images to test them. In $k$ chosen directions the repeat average contains signal plus noise, and the repeat difference contains an independent copy of the same noise. Their ratio does not depend on the unknown noise covariance, so its critical values can be computed once and for all from random draws. This is the logic of the classical largest-root test of multivariate analysis \cite{roybose1953,wijsman1979}, applied after splitting the sample.
+
+\paragraph{Lower bounds.} Fix in advance a split of the images into a selection set and a certification set of $n$ images, and put $\nu=n-1$. Let $U$ be an $N\times k$ matrix with orthonormal columns, $k<\nu$, computed in any way from the selection images alone; we use the top $k$ eigenvectors of the split-repeat estimate there. On the certification images form the two $k\times k$ matrices
+\[
+M=U^\top \Av_{\rm cert}H_n\Av_{\rm cert}^\top U,\qquad W=U^\top \Dv_{\rm cert}H_n\Dv_{\rm cert}^\top U .
+\]
+Let $G,G'$ be independent $k\times\nu$ matrices of independent standard normal variables and let $G_R$ be the first $k$ columns of $G$. Choose $w$ and $r$ with
+\begin{equation}\label{eq:critical}
+\Prob\{\lambda_{\max}((G'G'^\top)^{-1}GG^\top)>w\}\le\tfrac\alpha2,\qquad
+\Prob\{\lambda_{\max}((G'G'^\top)^{-1}G_RG_R^\top)>r\}\le\tfrac\alpha2 .
+\end{equation}
+
+\begin{theorem}[Lower bounds]\label{thm:lower}
+Under \cref{ass:noise}, with probability at least $1-\alpha$, simultaneously for every $\eps>0$ and every $j\le k$,
+\begin{equation}\label{eq:lower}
+\lambda_j(C)\ \ge\ \frac1{m-1}\,\lambda_j\!\left(\frac{M-(w+r/\eps)W}{1+\eps}\right).
+\end{equation}
+If $\lceil(1-\alpha/2)(B+1)\rceil\le B$ and $w$ and $r$ are the $\lceil(1-\alpha/2)(B+1)\rceil$-th smallest of $B$ independent Monte Carlo draws of the two statistics, the same holds with the probability taken over the recording and the draws together.
+\end{theorem}
+Because \eqref{eq:lower} holds for every $\eps$ at once, we may take the best value separately for each rank. The term $wW$ removes the noise variance; the term $(r/\eps)W$ pays for the chance alignment of signal and noise. The number of positive lower bounds is a lower confidence bound on the number of signal dimensions.
+
+\begin{remark}[More than two repeats]\label{rem:repeats}
+With $R$ repeats take $\Av=\overline Y$ and replace $W$ by $\frac1R\sum_{i\le R}U^\top(Y_i-\overline Y)_{\rm cert}H_n(Y_i-\overline Y)_{\rm cert}^\top U$. This matrix is independent of the noise in $\overline Y$ and has a Wishart distribution with $(R-1)\nu$ degrees of freedom and the same scale matrix as that noise. So \cref{thm:lower} holds when $G'$ in \eqref{eq:critical} has $(R-1)\nu$ columns. For $R=2$ it reduces to the definition above.
+\end{remark}
+
+\begin{remark}[Removing components beforehand]\label{rem:projection}
+Recordings are often cleaned by removing the directions of largest spontaneous activity, which replaces $\Ev$ by $P\Ev$ for an orthogonal projection $P$. If $P$ is fixed by separate data, the theorems apply to $PCP$. Since $\lambda_j(PCP)\le\lambda_j(C)$, lower bounds for the cleaned recording are also lower bounds for the original one. Upper bounds do not carry over.
+\end{remark}
+
+\paragraph{Upper bounds.} For these we use all images and the fact that averaging cannot hide variance: noise inflates the leading eigenvalues of the repeat average, up to a small random fluctuation. Let $\nu=m-1$, $J\le\nu$, $x=\log((J+1)/\alpha)$, let $q\in(0,1)$ solve $q-1-\log q=2x/\nu$, and put $v_+=\|\Dv H\|_{\rm op}^2/(\nu q)$.
+\begin{theorem}[Upper bounds]\label{thm:upper}
+Under \cref{ass:noise}, with probability at least $1-\alpha$, for all $j\le J$
+\begin{equation}\label{eq:partial}
+\sum_{i\le j}\lambda_i(C)\ \le\ P_j:=\Bigg(\sqrt{\tfrac1\nu\textstyle\sum_{i\le j}\lambda_i(\Av H\Av^\top)}+\sqrt{\tfrac{2xv_+}\nu}\Bigg)^{2}.
+\end{equation}
+On the same event, if $L_1\ge\dots\ge L_J\ge0$ satisfy $L_i\le\lambda_i(C)$, then
+\begin{equation}\label{eq:upper}
+\lambda_j(C)\ \le\ \sup\Big\{t\ge0:\ t+\textstyle\sum_{i<j}\max(L_i,t)\le P_j\Big\}.
+\end{equation}
+\end{theorem}
+We give \cref{thm:lower,thm:upper} a failure budget of 0.025 each and use the lower bounds in \eqref{eq:upper}. The whole band then fails with probability at most 0.05.
+
+\paragraph{A single radius, for comparison.} The direct route bounds $\|\widehat C-C\|_{\rm op}$, the largest error in any direction. We state the sharpest version we could prove, because it shows what the band gains. Now let $x=\log(6/\delta)$, define $q$ and $v_+$ with this $x$, and put $t_+=\|\Dv H\|_F^2/(\nu q)$, $g=\sqrt{2xv_+}$ and
+\[
+\Pi(o,f)=o\big(\sqrt{2t_+}+2\sqrt{xv_+}\big)+f\sqrt{2v_+} .
+\]
+\begin{theorem}[Single radius]\label{thm:global}
+Under \cref{ass:noise}, with probability at least $1-\delta$, every eigenvalue satisfies $|\lambda_j(\widehat C)-\lambda_j(C)|\le\rho$, where
+\[
+\rho=\frac1{m-1}\Big[\Pi\big(\|Y_1H\|_{\rm op},\|Y_1H\|_F\big)+\Pi\big(\|\Av H\|_{\rm op}+g,\ \|\Av H\|_F+g\big)\Big].
+\]
+\end{theorem}
+Proofs are in \cref{app:bands}.
+
+\section{Tests where the truth is known}\label{sec:tests}
+\emph{Goal: check the band on synthetic recordings, both inside and outside its assumptions.}
+
+\Cref{tab:coverage} reports 400 synthetic recordings for each of fourteen noise models. Inside the assumptions there were no failures when a signal was present, and one false dimension in 400 recordings for each of the two models without signal. The band is therefore conservative. Most of the slack comes from selection of directions and from asking for all ranks at once. When noise is strongest along the signal directions the lower bounds become weak, as they should.
+
+\input{tex/tab_coverage}
+
+Outside the assumptions, two failures matter. First, a slow fluctuation that occurs identically in both repeats is counted as signal. At half the signal variance it made the lower bounds exceed the image-driven eigenvalues in every run. No analysis of two repeats in the same order can remove this effect, because the fluctuation satisfies every property that defines signal. Second, a single image with one hundred times the normal noise also broke the lower bounds in every run. By contrast, heavy-tailed noise, noise that grows with the response, noise levels that vary by image, and correlation between successive images caused no failure in these examples. These are examples and not theorems.
+
+A second implementation, written from the formulas and using full singular value decompositions and bisection, reproduced all three bounds to a relative accuracy of $10^{-7}$ on a test case. Raw Gaussian matrices exceeded the computed critical values $w$ and $r$ for $k=80$, $\nu=1959$ in 25 and 28 of 2,000 trials, where 25 are expected. Because our code fixes the random seed for reproducibility, we also checked these two values with 40,000 fresh draws. They were exceeded 474 and 424 times, against 500 expected, and the sum of the two failure rates is at most 0.0253 with 99\% confidence.

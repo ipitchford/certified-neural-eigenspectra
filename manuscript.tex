@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,enumitem,xcolor}
+\usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[skip=5pt]{caption}
+\usepackage[capitalise,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{definition}\newtheorem{remark}{Remark}
+\crefname{assumption}{Assumption}{Assumptions}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ev}{F}\newcommand{\Av}{A}\newcommand{\Dv}{D}\newcommand{\eps}{\varepsilon}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\setlength{\emergencystretch}{2em}
+\title{How many signal dimensions can two repeats certify?\\[2pt]\large Confidence bands for neural eigenspectra, and why a fitted slope need not reveal latent dimension}
+\author{Anonymous}
+\date{15 December 2026\\[2pt]{\small Version 0.1.0-candidate\quad DOI~\href{https://doi.org/10.5281/zenodo.25244384}{10.5281/zenodo.25244384}}}
+\begin{document}
+\maketitle
+\input{tex/sec_front}
+\input{tex/sec_band}
+\input{tex/sec_recordings}
+\input{tex/sec_model}
+\input{tex/sec_planning}
+\input{tex/sec_end}
+\input{refs}
+\clearpage
+\appendix\crefalias{section}{appendix}
+\input{tex/app_guide}
+\input{tex/app_bands}
+\input{tex/app_population}
+\input{tex/app_onset}
+\input{tex/app_sampling}
+\end{document}

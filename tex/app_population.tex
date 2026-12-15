@@ -1,0 +1,67 @@
+\section{Proof of the limiting law}\label{app:population}
+\emph{Goal of this appendix: prove \cref{thm:population} for every power $p\ge0$ and every bias $c$. The plan has four steps: write each harmonic coefficient as one oscillatory integral; bound it uniformly, including where the threshold is tangent to the sphere; average over the Gaussian radius; count multiplicities.}
+
+\subsection{Step 1: one oscillatory integral}
+Write $g=\varrho\,\omega$ with $\varrho\sim\chi_d$ and $\omega$ uniform on the sphere, independent. Let $P_\ell$ be the zonal (Legendre) polynomial in dimension $d$ with $P_\ell(1)=1$ and let $b_d=\Gamma(d/2)/(\sqrt\pi\,\Gamma((d-1)/2))$. By the Funk--Hecke formula, the map $z\mapsto(\varrho\,\omega\cdot z+c)_+^p$ acts on degree-$\ell$ harmonics by
+\[
+u_\ell(\varrho)=b_d\int_{-1}^1(\varrho t+c)_+^pP_\ell(t)(1-t^2)^{(d-3)/2}dt,\qquad \mu_\ell(c)=\E\,u_\ell(\varrho)^2 ,
+\]
+where $\mu_\ell(c)$ is the population eigenvalue on degree $\ell$. Put
+\[
+a=\tfrac{d-2}2,\quad q=p+a,\quad L=\ell+a,\quad \theta=\arccos(-c/\varrho)\ \ (\varrho>|c|),\quad \mathsf D=\frac{2^a\Gamma(d/2)\Gamma(p+1)}{\pi\,\Gamma(q+1)} .
+\]
+Then
+\begin{equation}\label{eq:osc}
+u_\ell(\varrho)=\mathsf D\,\varrho^pJ_q(L,\theta),\qquad J_q(L,\theta)=\int_0^\theta(\cos t-\cos\theta)^q\cos(Lt)\,dt .
+\end{equation}
+For $d=2$ this is the substitution $t\mapsto\cos t$. For $d>2$ insert the Dirichlet--Mehler formula \cite[18.10.1]{dlmf}
+\[
+P_\ell(\cos v)=\frac{2^a\Gamma(a+\frac12)}{\sqrt\pi\,\Gamma(a)}(\sin v)^{1-2a}\int_0^v(\cos t-\cos v)^{a-1}\cos((\ell+a)t)\,dt,
+\]
+exchange the integrals (Fubini applies since $a>0$, $p\ge0$) and use $\int_t^\theta(\cos v-\cos\theta)^p(\cos t-\cos v)^{a-1}\sin v\,dv=B(p+1,a)(\cos t-\cos\theta)^{p+a}$.
+
+\subsection{Step 2: a bound that is uniform up to the boundary}
+\begin{lemma}\label{lem:uniform}
+For each real $q\ge0$ there is $K_q<\infty$ with $|J_q(L,\theta)|\le K_qL^{-q-1}$ for all $L\ge1$ and $0\le\theta\le\pi$.
+\end{lemma}
+\begin{proof}
+Put $v=\theta-t$ and $h(t)=\cos t-\cos\theta=2\sin\frac{\theta+t}2\sin\frac v2$. Both $\frac{\theta+t}2$ and $\pi-\frac{\theta+t}2$ are at least $v/2$, so $h\ge2v^2/\pi^2$; clearly $h\le v$. By concavity of sine, $\sin\frac{\theta+t}2\ge\frac12\sin t$, so $h\ge v\sin t/\pi$, that is, $|h'|\le\pi h/v$. For $j\ge2$, $|h^{(j)}|\le1\le K_jh/v^j$. The chain rule gives $|(h^q)^{(j)}|\le K_{q,j}v^{q-j}$ for every $j\ge0$ ($q=0$ is trivial). At $t=0$, $h^q$ is even in $t$, so its odd derivatives vanish there.
+
+If $\theta\le1/L$, integrate $v^q$ directly. Otherwise split at $v=1/L$. The part with $v<1/L$ is at most $KL^{-q-1}$. On the rest integrate by parts $j_0>q+1$ times. Boundary terms at $t=0$ vanish, because sines vanish there and cosines multiply odd derivatives. Boundary terms at $v=1/L$ are $O(L^{-q-1})$, and the remaining integral is at most $KL^{-j_0}\int_{1/L}^\infty v^{q-j_0}dv=O(L^{-q-1})$.
+\end{proof}
+\begin{lemma}\label{lem:interior}
+Uniformly for $\theta$ in a compact subset of $(0,\pi)$,
+\[
+J_q(L,\theta)=\Gamma(q+1)(\sin\theta)^qL^{-q-1}\cos\!\Big(L\theta-\frac{\pi(q+1)}2\Big)+O(L^{-q-2}).
+\]
+\end{lemma}
+\begin{proof}
+Near the endpoint, $(\cos(\theta-v)-\cos\theta)^q=(\sin\theta)^qv^q+v^{q+1}\beta_\theta(v)$ with $\beta_\theta$ smooth, uniformly in $\theta$. With a smooth cut-off, the first term contributes through the Abel-regularised integral $\int_0^\infty v^qe^{-iLv}dv=\Gamma(q+1)e^{-i\pi(q+1)/2}L^{-q-1}$ (endpoint expansion of Fourier integrals, \cite[2.3(iv)]{dlmf}) and the second contributes $O(L^{-q-2})$. Away from the endpoint, repeated integration by parts gives arbitrarily high inverse powers; $t=0$ gives no boundary terms, as before.
+\end{proof}
+
+\emph{Radii below the threshold.} If $c<0$ and $\varrho<|c|$, the response is zero. If $c>0$ and $\varrho<c$, it is $(c+\varrho t)^p$. For integer $p$ (including $p=0$) this is a polynomial of degree $p$ and $u_\ell=0$ for $\ell>p$. For non-integer $p$ and $\ell>p$, expand in powers of $t$: the degree-$\ell$ coefficient of $t^i$ is zero unless $i\in\{\ell,\ell+2,\dots\}$ and is non-negative otherwise, and the binomial coefficients $\binom p{\ell+2j}$ share one sign. Hence $|u_\ell(\varrho)|\le(\varrho/c)^\ell|u_\ell(c)|$, the series at $\varrho=c$ converging absolutely because $\binom pi=O(i^{-p-1})$. Formula \eqref{eq:osc} extends to $\varrho=c$ with $\theta=\pi$, so \cref{lem:uniform} bounds $L^{p+d/2}|u_\ell(c)|$. With $s=d+2p$, the contribution of $\varrho<c$ to $L^s\mu_\ell$ is therefore at most $K\int_0^c(\varrho/c)^{2\ell}\varrho^{d-1}d\varrho=O(1/\ell)$.
+
+\subsection{Step 3: average over the radius}
+By \cref{lem:interior}, for fixed $\varrho>|c|$,
+\[
+L^{p+d/2}u_\ell(\varrho)=\mathsf B\,\varrho^p(\sin\theta)^q\cos\!\Big(L\theta-\frac{\pi(q+1)}2\Big)+o(1),\qquad \mathsf B=\frac{2^a\Gamma(d/2)\Gamma(p+1)}\pi,
+\]
+and by \cref{lem:uniform} the square of the left side is at most $K\varrho^{2p}$, which is integrable. So one may square and integrate. If $c\ne0$, then $\theta'(\varrho)=-c/(\varrho\sqrt{\varrho^2-c^2})\ne0$, and the Riemann--Lebesgue lemma replaces $\cos^2$ by $\frac12$. Since $\sin^2\theta=1-c^2/\varrho^2$, the substitution $x^2=\varrho^2-c^2$ gives
+\[
+\E\big[\varrho^{2p}(1-c^2/\varrho^2)^q\mathbf 1_{\{\varrho>|c|\}}\big]=\frac{2^p\Gamma(p+d/2)}{\Gamma(d/2)}e^{-c^2/2},
+\]
+so $\mu_\ell(c)\sim \mathcal A\,e^{-c^2/2}\ell^{-s}$ with $\mathcal A=2^{p+d-3}\Gamma(d/2)\Gamma(p+d/2)\Gamma(p+1)^2/\pi^2$. If $c=0$, then $\theta=\pi/2$ for every radius, no averaging takes place, and the squared cosine is $\sin^2(\pi(\ell-p)/2)$. Thus
+\[
+\mu_\ell(0)=\mathcal A\{1-(-1)^\ell\cos\pi p\}\ell^{-s}+o(\ell^{-s}).
+\]
+For integer $p$ the identity $x_+^p+(-1)^p(-x)_+^p=x^p$ shows that degrees $\ell>p$ with $\ell\equiv p$ (mod 2) vanish exactly.
+
+\subsection{Step 4: count multiplicities}
+The harmonics of degree $\ell$ have dimension $h_\ell=\binom{\ell+d-1}{d-1}-\binom{\ell+d-3}{d-1}$ ($h_\ell=2$ if $d=2$, $\ell\ge1$), and summing over one parity up to degree $M$ gives $\sim M^{d-1}/\Gamma(d)$. Suppose $\mu_\ell\sim a_{\rm e}\ell^{-s}$ along even degrees and $a_{\rm o}\ell^{-s}$ along odd degrees, not both zero. Sandwich each parity between $(a\pm\epsilon)\ell^{-s}$ beyond a fixed degree; a parity with $a=0$ contributes $o(\tau^{-(d-1)/s})$. The number of eigenvalues above $\tau$ is then
+\[
+\mathcal N(\tau)\sim\frac{a_{\rm e}^{(d-1)/s}+a_{\rm o}^{(d-1)/s}}{\Gamma(d)}\,\tau^{-(d-1)/s}\qquad(\tau\downarrow0).
+\]
+Since $\mathcal N(t_j)<j\le\mathcal N(t_j^-)$, inversion gives
+\[
+t_j\sim\mathcal C\,j^{-s/(d-1)},\qquad\mathcal C=\big[(a_{\rm e}^{(d-1)/s}+a_{\rm o}^{(d-1)/s})/\Gamma(d)\big]^{s/(d-1)}.
+\] For $c\ne0$ take $a_{\rm e}=a_{\rm o}=\mathcal Ae^{-c^2/2}$; for $c=0$ take $a_{\rm e,o}=\mathcal A(1\mp\cos\pi p)$. Removing the mean deletes degree zero only. This proves \cref{thm:population}.\qed
